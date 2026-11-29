@@ -356,6 +356,9 @@ comptime {
         @export(&c.terminal_grid_ref, .{ .name = "ghostty_terminal_grid_ref" });
         @export(&c.terminal_point_from_grid_ref, .{ .name = "ghostty_terminal_point_from_grid_ref" });
         @export(&c.terminal_grid_ref_track, .{ .name = "ghostty_terminal_grid_ref_track" });
+        @export(&c.terminal_cursor_state_save, .{ .name = "ghostty_terminal_cursor_state_save" });
+        @export(&c.terminal_cursor_state_restore, .{ .name = "ghostty_terminal_cursor_state_restore" });
+        @export(&c.terminal_cursor_state_free, .{ .name = "ghostty_terminal_cursor_state_free" });
         @export(&c.snapshot_encode, .{ .name = "ghostty_snapshot_encode" });
         @export(&c.snapshot_encode_buf, .{ .name = "ghostty_snapshot_encode_buf" });
         @export(&c.snapshot_encode_alloc, .{ .name = "ghostty_snapshot_encode_alloc" });

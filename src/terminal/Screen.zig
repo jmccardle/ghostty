@@ -2885,6 +2885,17 @@ pub fn startHyperlink(
         .implicit => self.cursor.hyperlink_implicit_id -%= 1,
     };
 
+    try self.startHyperlinkResolved(link);
+}
+
+/// Like startHyperlink, but for a hyperlink whose ID is already resolved,
+/// such as a copy of `cursor.hyperlink`. An implicit ID is used as given and
+/// the implicit ID counter is not advanced, so restarting a saved hyperlink
+/// continues the same link. The source is duplicated; the caller keeps it.
+pub fn startHyperlinkResolved(
+    self: *Screen,
+    link: hyperlink.Hyperlink,
+) PageList.IncreaseCapacityError!void {
     // Loop until we have enough page memory to add the hyperlink
     while (true) {
         if (self.startHyperlinkOnce(link)) {

@@ -3642,6 +3642,79 @@ GHOSTTY_API GhosttyResult ghostty_terminal_grid_ref_track(
     GhosttyTrackedGridRef *out_ref);
 
 /**
+ * Save the cursor state of the active screen, out of band.
+ *
+ * Use this to write to the terminal on behalf of the embedder (a status
+ * line, an overlay) between two writes of the program, and then put back
+ * everything that writing changed, without the sequences the program itself
+ * uses. DECSC/DECRC (ESC 7 / ESC 8) cannot do this: the terminal has one
+ * saved-cursor slot, and it belongs to the program.
+ *
+ * The state holds:
+ * - the cursor: position, pen (SGR style), protection (DECSCA), pending
+ *   wrap, origin mode (DECOM) and the character sets, the fields DECSC saves;
+ * - the DECSC/DECRC slot itself;
+ * - the open OSC 8 hyperlink (copied);
+ * - the last printed character, which REP (CSI b) repeats.
+ *
+ * Other modes (insert, autowrap, margins, ...) are not part of it.
+ *
+ * The state is allocated with the terminal's allocator and must be freed
+ * with ghostty_terminal_cursor_state_free().
+ *
+ * @param terminal Terminal instance.
+ * @param[out] out_state On success, receives the saved state; NULL on failure.
+ * @return GHOSTTY_SUCCESS on success, GHOSTTY_INVALID_VALUE if terminal or
+ *         out_state is NULL, or GHOSTTY_OUT_OF_MEMORY if allocation fails.
+ *
+ * @ingroup terminal
+ */
+GHOSTTY_API GhosttyResult ghostty_terminal_cursor_state_save(
+    GhosttyTerminal terminal,
+    GhosttyTerminalCursorState *out_state);
+
+/**
+ * Restore a cursor state saved by ghostty_terminal_cursor_state_save().
+ *
+ * Puts back everything the state holds, as DECRC would for its part: the
+ * position is clamped to the current size. The DECSC/DECRC slot is set to
+ * what it was when the state was saved. An open hyperlink is restarted as the
+ * same link (same ID); if none was open, an open one is closed. The state is
+ * not consumed and can be restored again.
+ *
+ * The state must be restored to the terminal and screen it was saved from:
+ * if the active screen has changed (alternate screen) or was reset since, or
+ * the terminal is another one, nothing is changed.
+ *
+ * @param terminal Terminal instance.
+ * @param state The saved state.
+ * @return GHOSTTY_SUCCESS on success; GHOSTTY_INVALID_VALUE if terminal or
+ *         state is NULL, or the state is from another terminal or screen
+ *         (nothing is changed); GHOSTTY_OUT_OF_MEMORY if the pen or the
+ *         hyperlink did not fit in page memory, in which case the pen is the
+ *         default style or the hyperlink is closed, and everything else is
+ *         restored.
+ *
+ * @ingroup terminal
+ */
+GHOSTTY_API GhosttyResult ghostty_terminal_cursor_state_restore(
+    GhosttyTerminal terminal,
+    GhosttyTerminalCursorState state);
+
+/**
+ * Free a cursor state saved by ghostty_terminal_cursor_state_save().
+ *
+ * It may be freed after the terminal it was saved from, as long as the
+ * terminal's allocator is still valid.
+ *
+ * @param state The state to free (may be NULL).
+ *
+ * @ingroup terminal
+ */
+GHOSTTY_API void ghostty_terminal_cursor_state_free(
+    GhosttyTerminalCursorState state);
+
+/**
  * Convert a grid reference back to a point in the given coordinate system.
  *
  * This is the inverse of ghostty_terminal_grid_ref(): given a grid reference,

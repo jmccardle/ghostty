@@ -5150,6 +5150,11 @@
       "size": 8,
       "align": 8
     },
+    "GhosttyTerminalCursorState": {
+      "kind": "opaque",
+      "size": 8,
+      "align": 8
+    },
     "GhosttyTrackedGridRef": {
       "kind": "opaque",
       "size": 8,

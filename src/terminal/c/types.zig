@@ -585,6 +585,7 @@ pub const type_decls = [_]TypeDecl{
     .initOpaque("GhosttySgrParser"),
     .initOpaque("GhosttySnapshotDecoder"),
     .initHandle("GhosttyTerminal", terminal.Terminal),
+    .initOpaque("GhosttyTerminalCursorState"),
     .initOpaque("GhosttyTrackedGridRef"),
 
     .initCallback("GhosttyAllocatorAllocFn", lib.alloc.AllocFn),

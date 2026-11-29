@@ -196,6 +196,17 @@ typedef enum GHOSTTY_ENUM_TYPED {
 typedef struct GhosttyTerminalImpl* GhosttyTerminal;
 
 /**
+ * Opaque handle to a saved terminal cursor state.
+ *
+ * Created by ghostty_terminal_cursor_state_save() and owned by you: free it
+ * with ghostty_terminal_cursor_state_free(). It may be freed after the
+ * terminal it was saved from.
+ *
+ * @ingroup terminal
+ */
+typedef struct GhosttyTerminalCursorStateImpl* GhosttyTerminalCursorState;
+
+/**
  * Opaque handle to an incremental terminal snapshot decoder.
  *
  * @ingroup snapshot

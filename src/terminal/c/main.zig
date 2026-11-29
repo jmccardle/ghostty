@@ -8,6 +8,7 @@ pub const allocator = @import("allocator.zig");
 pub const cell = @import("cell.zig");
 pub const color = @import("color.zig");
 pub const color_scheme = @import("color_scheme.zig");
+pub const cursor_state = @import("cursor_state.zig");
 pub const focus = @import("focus.zig");
 pub const formatter = @import("formatter.zig");
 pub const grid_ref = @import("grid_ref.zig");
@@ -239,6 +240,9 @@ pub const search_get_multi = search.get_multi;
 pub const terminal_grid_ref = terminal.grid_ref;
 pub const terminal_grid_ref_track = terminal.grid_ref_track;
 pub const terminal_point_from_grid_ref = terminal.point_from_grid_ref;
+pub const terminal_cursor_state_save = cursor_state.save;
+pub const terminal_cursor_state_restore = cursor_state.restore;
+pub const terminal_cursor_state_free = cursor_state.free;
 
 pub const snapshot_encode = snapshot.encode;
 pub const snapshot_encode_buf = snapshot.encode_buf;
@@ -276,6 +280,7 @@ test {
     _ = cell;
     _ = color;
     _ = color_scheme;
+    _ = cursor_state;
     _ = grid_ref;
     _ = grid_ref_tracked;
     _ = io;
