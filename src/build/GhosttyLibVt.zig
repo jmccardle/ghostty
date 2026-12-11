@@ -278,7 +278,17 @@ fn initLib(
         // problems if you're linking multiple static Zig libraries but
         // we'll cross that bridge when we get to it.
         lib.bundle_compiler_rt = true;
-        lib.bundle_ubsan_rt = true;
+        // Zig's ubsan runtime serves only C/C++ objects compiled with
+        // -fsanitize=undefined, which happens in Debug and ReleaseSafe.
+        // In ReleaseFast/ReleaseSmall nothing references __ubsan_handle_*,
+        // and bundling it anyway exports weak handlers that capture the
+        // consumer's own UBSan calls and pulls in f80/f128 conversion
+        // helpers (__extendxftf2) that aarch64 libgcc and emscripten's
+        // compiler-rt do not provide.
+        lib.bundle_ubsan_rt = switch (lib.root_module.optimize orelse .debug) {
+            .debug, .safe => true,
+            .fast, .small => false,
+        };
 
         // Enable PIC so the static library can be linked into PIE
         // executables, which is the default on most Linux distributions.
